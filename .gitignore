@@ -1,0 +1,26 @@
+# Visual Studio
+.vs/
+*.user
+
+# Build output
+x64/
+**/x64/
+
+Debug/
+Release/
+**/Debug/
+**/Release/
+
+# Generated files
+*.exe
+*.pdb
+*.ilk
+*.obj
+
+# Keep 3D model files
+!Objects/*.obj
+*.idb
+
+# Windows
+Thumbs.db
+Desktop.ini
