@@ -95,7 +95,7 @@ https://media.oregonstate.edu/media/t/1_9ueo0dsw
 
 ## Author
 
-**Nicholas Gervais
+** Nicholas Gervais **
 
 Oregon State University
 CS450 - Computer Graphics
