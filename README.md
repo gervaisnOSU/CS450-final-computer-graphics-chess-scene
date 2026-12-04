@@ -1,146 +1,101 @@
-CS450 Final Project - Interactive 3D Chess Scene
-
-
+# CS450 Final Project - Interactive 3D Chess Scene
 
 A real-time 3D chess scene developed in C++ and OpenGL showcasing modern graphics programming techniques including custom shaders, dynamic lighting, hierarchical transformations, texture mapping, object loading, animation systems, and Uniform Buffer Objects (UBOs).
 
-
-
-This project was completed as the final project for Oregon State University's CS450 Computer Graphics course. The scene features a stylized animated chess board rendered using imported OBJ models, custom GLSL shaders, and a moving light source represented by an animated sun.
-
-
-
-Demo Video
-
-
-
-https://media.oregonstate.edu/media/t/1\_9ueo0dsw
-
-
-
-Features
-
-Custom GLSL shader programs
-
-Blinn-Phong lighting with attenuation
-
-Dynamic animated light source
-
-OBJ model loading using TinyObjLoader
-
-Texture mapping
-
-Hierarchical scene construction using matrix stacking
-
-Multiple object animation systems
-
-Uniform Buffer Objects (UBOs)
-
-Interactive first-person camera controls
-
-Adjustable animation speed
-
-Technologies Used
-
-C++
-
-OpenGL 4.1
-
-GLSL
-
-GLFW
-
-GLEW
-
-GLM
-
-TinyObjLoader
-
-Controls
-
-Control	Action
-
-W A S D	Camera movement
-
-Mouse	Camera look
-
-M	Toggle mouse look
-
-P	Pause animation
-
-Left Shift	Sprint
-
-Space	Move upward
-
-Left/Right Control	Move downward
-
-Left Arrow	Decrease animation speed
-
-Right Arrow	Increase animation speed
-
-Esc	Exit application
-
-Technical Highlights
-
-Lighting
-
-
-
-Implemented the Blinn-Phong lighting model including ambient, diffuse, and specular lighting calculations, distance attenuation, and a dynamically moving light source represented by the sun.
-
-
-
-Object Loading
-
-
-
-Imported and rendered multiple chess models using TinyObjLoader. Vertex position, normal, and texture coordinate data are stored in VBOs and organized using VAOs before being sent to the GPU.
-
-
-
-Hierarchical Modeling
-
-
-
-The chess scene is constructed using parent-child object relationships. Transformations applied to parent objects automatically affect their children, simplifying complex positioning and animation.
-
-
-
-Animation
-
-
-
-Several independent animation systems were implemented including hovering pieces, oscillating movement, orbital motion, and an animated sun that drives the scene's lighting.
-
-
-
-Uniform Buffer Objects
-
-
-
-Camera and lighting data are stored in shared Uniform Buffer Objects, allowing multiple shader programs to access common data efficiently while reducing redundant uniform updates.
-
-
-
-Building and Running
-
-Open the solution in Visual Studio.
-
-Build the project using the x64 configuration.
-
-Ensure the Objects and Textures directories remain in their expected locations.
-
-Run the generated executable.
-
-Author
-
-
-
-Nicholas Gervais
-
-
+## Demo Video
+
+https://media.oregonstate.edu/media/t/1_9ueo0dsw
+
+## Features
+
+### Custom GLSL Shader Programs
+
+#### Sun Shader (`sun.vert` / `sun.frag`)
+- Dedicated shader for rendering the animated sun
+- Procedurally animates texture coordinates using sine and cosine functions
+- Uses shared camera data provided through a Uniform Buffer Object (UBO)
+
+#### Blinn-Phong Shader (`blinn_phong.vert` / `blinn_phong.frag`)
+- Handles rendering for all scene objects
+- Performs ambient, diffuse, and specular lighting calculations
+- Supports texture mapping and distance attenuation
+- Uses shared lighting data through a Light UBO
+
+### Real-Time Lighting
+
+- Ambient lighting
+- Diffuse lighting
+- Specular highlights
+- Distance attenuation
+- Dynamic light positioning
+
+### Object Loading
+
+- Chess Board
+- King
+- Queen
+- Bishop
+- Knight
+- Pawn
+- Castle
+- Sun Sphere
+- Ground Plane
+
+### Texture Mapping
+
+- Chess pieces
+- Chess board
+- Ground plane
+- Sun
+
+### Uniform Buffer Objects (UBOs)
+
+#### Camera UBO
+- View Matrix
+- Projection Matrix
+
+#### Light UBO
+- Position
+- Ambient Lighting
+- Diffuse Lighting
+- Specular Lighting
+- Attenuation Values
+
+## Controls
+
+| Control | Action |
+|----------|----------|
+| W A S D | Camera movement |
+| Mouse | Camera look |
+| M | Toggle mouse look |
+| P | Pause animation |
+| Left Shift | Sprint |
+| Space | Move upward |
+| Left/Right Control | Move downward |
+| Left Arrow | Decrease animation speed |
+| Right Arrow | Increase animation speed |
+| Esc | Exit application |
+
+## Technologies Used
+
+- C++
+- OpenGL 4.1
+- GLSL
+- GLFW
+- GLEW
+- GLM
+- TinyObjLoader
+
+## Building and Running
+
+1. Open the solution in Visual Studio.
+2. Build using the x64 configuration.
+3. Ensure the Objects and Textures directories remain in the correct locations.
+4. Run the executable.
+
+## Author
+
+** Nicholas Gervais
 
 Oregon State University
-
-&#x20;CS450 - Computer Graphics
-
+CS450 - Computer Graphics
